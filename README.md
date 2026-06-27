@@ -60,25 +60,3 @@ npm run preview   # serve the built dist/ folder locally
 
 JSONPlaceholder simulates writes: `POST`, `PUT`, and `DELETE` all return a successful, realistic-looking response, but nothing is actually saved server-side, and a subsequent `GET` would show the old data. To make the app feel like real CRUD despite that, the app treats a successful response as the source of truth and updates its own local state to match — that's standard practice when prototyping against a mock API, and the comments in `useUsers.ts` and `api/users.ts` call out the spots where this matters.
 
-## Deploying
-
-This is a static Vite build, so it deploys cleanly to either Vercel or Netlify.
-
-**Vercel**
-1. Push this repo to GitHub.
-2. Import the repo at [vercel.com/new](https://vercel.com/new).
-3. Framework preset: Vite. Build command: `npm run build`. Output directory: `dist`.
-4. Deploy. (A `vercel.json` is included with a rewrite rule so refreshing `/users/3` doesn't 404.)
-
-**Netlify**
-1. Push this repo to GitHub.
-2. "Add new site" → "Import an existing project" at [app.netlify.com](https://app.netlify.com).
-3. Build command: `npm run build`. Publish directory: `dist`.
-4. A `public/_redirects` file is included so client-side routes work after a refresh.
-
-## Possible next steps
-
-- Add pagination or search/filter on the list view.
-- Optimistic UI updates (update local state before the request resolves, roll back on failure).
-- Persist changes to a real backend or `localStorage` since JSONPlaceholder doesn't save anything.
-- Unit tests for the form validation and the `useUsers` hook.
