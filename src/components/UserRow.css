@@ -1,0 +1,111 @@
+.user-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.12s ease;
+}
+
+.user-row:hover {
+  background: var(--color-paper);
+}
+
+.user-row__tab {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.user-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.user-row__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-row__name:hover {
+  color: var(--color-accent);
+}
+
+.user-row__username {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-ink-soft);
+}
+
+.user-row__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--color-ink-soft);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-row__email,
+.user-row__phone {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-row__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Tablet: drop the contact column from the grid flow into the main col */
+@media (max-width: 720px) {
+  .user-row {
+    grid-template-columns: 40px 1fr;
+    grid-template-areas:
+      "tab main"
+      "tab contact"
+      "tab actions";
+    row-gap: 0.35rem;
+  }
+  .user-row__tab {
+    grid-area: tab;
+  }
+  .user-row__main {
+    grid-area: main;
+  }
+  .user-row__contact {
+    grid-area: contact;
+  }
+  .user-row__actions {
+    grid-area: actions;
+    margin-top: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-row {
+    padding: 0.9rem 1rem;
+  }
+  .user-row__actions .btn {
+    flex: 1;
+  }
+}
